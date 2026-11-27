@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eclesia Story | Vista sua fé</title>
+<style>
+:root {
+  --ink: #17231f;
+  --cream: #f7f5ef;
+  --olive: #536b50;
+  --dark: #354b3b;
+  --line: #e7e5dc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.announcement {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+}
+.logo span { color: var(--olive); }
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  margin: 0 12px;
+  font-size: 13px;
+}
+.cart-btn, .filter {
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 4px;
+}
+.hero {
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--olive);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 80px);
+  line-height: 1;
+  font-weight: normal;
+}
+h1 em { color: var(--olive); }
+.hero p {
+  color: #68736d;
+  line-height: 1.8;
+}
+.primary {
+  background: var(--dark);
+  color: white;
+  border: 0;
+  padding: 16px 24px;
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 15px;
+}
+.hero-art {
+  min-height: 350px;
+  background: #d9dfd2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 40px Georgia, serif;
+  color: var(--dark);
+  padding: 30px;
+}
+.hero-art small {
+  display: block;
+  font: 11px Arial;
+  margin-top: 20px;
+  letter-spacing: 3px;
+}
+.benefits {
+  background: white;
+  border-block: 1px solid var(--line);
+  padding: 25px;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  gap: 15px;
+  font-size: 12px;
+}
+.shop {
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 25px;
+}
+.shop h2, .story h2 {
+  font: normal 45px Georgia, serif;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+.search, .sort {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.search { flex: 1; min-width: 180px; }
+.filter.active {
+  background: var(--dark);
+  color: white;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px 15px;
+}
+.product-visual {
+  height: 270px;
+  background: var(--tone);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.shirt {
+  width: 175px;
+  height: 205px;
+  background: var(--shirt);
+  clip-path: polygon(
+    25% 0,40% 0,50% 8%,60% 0,75% 0,
+    100% 20%,85% 42%,76% 35%,80% 100%,
+    20% 100%,24% 35%,15% 42%,0 20%
+  );
+  filter: drop-shadow(0 10px 8px #0002);
+}
+.hoodie .shirt {
+  width: 190px;
+  height: 215px;
+  clip-path: polygon(
+    25% 10%,39% 5%,50% 15%,61% 5%,75% 10%,
+    100% 27%,86% 48%,77% 41%,81% 100%,
+    19% 100%,23% 41%,14% 48%,0 27%
+  );
+}
+.print {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  font: bold 12px Georgia, serif;
+  color: var(--print);
+  z-index: 1;
+  white-space: pre-line;
+  width: 100px;
+}
+.product-info { padding: 12px 2px; }
+.product-info h3 {
+  font: 18px Georgia, serif;
+  margin: 5px 0;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: #68736d;
+  font-size: 13px;
+}
+.add {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid var(--olive);
+  color: var(--dark);
+}
+.add:hover {
+  background: var(--dark);
+  color: white;
+}
+.story {
+  background: #e8e9df;
+  padding: 75px 20px;
+  text-align: center;
+}
+.story p {
+  max-width: 600px;
+  margin: 20px auto;
+  line-height: 1.8;
+  color: #68736d;
+}
+.newsletter {
+  padding: 65px 20px;
+  text-align: center;
+}
+.newsletter input {
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0007;
+  z-index: 20;
+}
+.overlay.open { display: block; }
+.drawer {
+  position: fixed;
+  right: -450px;
+  top: 0;
+  width: min(420px,100%);
+  height: 100%;
+  background: white;
+  z-index: 21;
+  padding: 25px;
+  transition: .3s;
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open { right: 0; }
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.close {
+  border: 0;
+  background: none;
+  font-size: 28px;
+}
+.cart-items { flex: 1; overflow: auto; }
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.qty { margin-top: 8px; }
+.qty button {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+}
+.cart-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+.checkout { width: 100%; }
+@media(max-width:850px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .hero { grid-template-columns: 1fr; }
+}
+@media(max-width:550px) {
+  nav a { display: none; }
+  .benefits { flex-direction: column; }
+  .shop { padding: 45px 15px; }
+  .product-visual { height: 220px; }
+}
+</style>
+</head>
+
+<body>
+<div class="announcement">
+  VISTA SUA FÉ • FRETE GRÁTIS ACIMA DE R$ 299
+</div>
+
+<header>
+<nav>
+  <div class="logo">ECLESIA <span>STORY</span></div>
+  <div>
+    <a href="#colecao">Coleção</a>
+    <a href="#sobre">Nossa essência</a>
+    <a href="#novidades">Novidades</a>
+  </div>
+  <button class="cart-btn" onclick="drawer(true)">
+    Sacola (<span id="cartCount">0</span>)
+  </button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">MAIS QUE VESTIR. É EXPRESSAR.</div>
+    <h1>Vista aquilo<br>em que <em>crê.</em></h1>
+    <p>
+      Peças que carregam mensagens eternas para a vida real.
+      Uma expressão de fé, identidade e propósito em cada detalhe.
+    </p>
+    <a href="#colecao" class="primary">Explorar coleção</a>
+  </div>
+  <div class="hero-art">
+    “A fé é a certeza<br>do que esperamos.”
+    <small>HEBREUS 11:1 · ECLESIA STORY</small>
+  </div>
+</section>
+
+<div class="benefits">
+  <div>✧ Feito com propósito</div>
+  <div>♧ Conforto no dia a dia</div>
+  <div>♡ Vista sua identidade</div>
+</div>
+
+<section class="shop" id="colecao">
+  <div class="eyebrow">A COLEÇÃO</div>
+  <h2>Peças com propósito.</h2>
+  <p>Escolha a mensagem que combina com sua caminhada.</p>
+
+  <div class="toolbar">
+    <input id="search" class="search" placeholder="Buscar uma peça...">
+    <button class="filter active" data-filter="Todos">Todos</button>
+    <button class="filter" data-filter="Camisetas">Camisetas</button>
+    <button class="filter" data-filter="Moletons">Moletons</button>
+    <select class="sort" id="sort">
+      <option value="featured">Em destaque</option>
+      <option value="low">Menor preço</option>
+      <option value="high">Maior preço</option>
+    </select>
+  </div>
+
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="story" id="sobre">
+  <div class="eyebrow">NOSSA ESSÊNCIA</div>
+  <h2>Uma fé que se vive.<br>Uma história que se veste.</h2>
+  <p>
+    A Eclesia Story nasceu da vontade de transformar convicções
+    em expressão. Criamos peças para lembrar, compartilhar e
+    levar esperança, sem abrir mão do conforto e da autenticidade.
+  </p>
+</section>
+
+<section class="newsletter" id="novidades">
+  <div class="eyebrow">FIQUE POR DENTRO</div>
+  <h2>Receba boas novas.</h2>
+  <p>Acompanhe nossos lançamentos e novidades.</p>
+  <form id="newsletterForm">
+    <input type="email" id="email" placeholder="Seu melhor e-mail" required>
+    <button class="primary">Cadastrar</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="logo">ECLESIA STORY</div>
+  <p>VISTA SUA FÉ. COMPARTILHE SUA HISTÓRIA.</p>
+  <small>© <span id="year"></span> Eclesia Story</small>
+</footer>
+
+<div class="overlay" id="overlay" onclick="drawer(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>Sua sacola</h2>
+    <button class="close" onclick="drawer(false)">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-bottom">
+    <div class="total">
+      <span>Total</span>
+      <span id="total">R$ 0,00</span>
+    </div>
+    <button class="primary checkout" onclick="checkout()">
+      Finalizar pedido
+    </button>
+    <p style="font-size:11px;color:#777">
+      Demonstração: pagamentos ainda não estão integrados.
+    </p>
+  </div>
+</aside>
+
+<script>
+const products = [
+["Camiseta Graça sobre Graça","Camisetas",79.90,"GRAÇA\nSOBRE GRAÇA","#dce2d7","#f3eee2","#354b3b"],
+["Camiseta Caminho, Verdade e Vida","Camisetas",84.90,"CAMINHO\nVERDADE\nVIDA","#d9ded8","#263b35","#f4eee1"],
+["Camiseta Fé que Move","Camisetas",79.90,"FÉ QUE\nMOVE","#e7dfd1","#f4eee8","#536b50"],
+["Camiseta Seja Luz","Camisetas",74.90,"SEJA\nLUZ","#e8dfd1","#d8c6a5","#354b3b"],
+["Camiseta Tudo Posso","Camisetas",84.90,"TUDO POSSO\nNAQUELE","#d9e0d7","#354b3b","#f5f0e6"],
+["Camiseta Sal e Luz","Camisetas",79.90,"SAL &\nLUZ","#e3e0d5","#f1eee5","#536b50"],
+["Camiseta Pela Fé","Camisetas",74.90,"PELA\nFÉ","#d6ddd6","#b9a58b","#fffefa"],
+["Camiseta Amor Primeiro","Camisetas",84.90,"AMOR\nPRIMEIRO","#e7ddd7","#f5eee8","#6b4b42"],
+["Camiseta Ele Vive","Camisetas",89.90,"ELE\nVIVE","#dce1d7","#273c35","#f2eadc"],
+["Camiseta Firmado na Rocha","Camisetas",84.90,"FIRMADO\nNA ROCHA","#deded2","#c8b99e","#354b3b"],
+["Moletom Filho Amado","Moletons",169.90,"FILHO\nAMADO","#d8dfd6","#e9e6dc","#354b3b"],
+["Moletom Kingdom","Moletons",189.90,"KINGDOM\nCULTURE","#d6dcd5","#283b34","#f1eee5"],
+["Moletom Pela Graça","Moletons",179.90,"PELA\nGRAÇA","#e5ded2","#b9a58b","#fffefa"],
+["Moletom Não Temerei","Moletons",189.90,"NÃO\nTEMEREI","#d6dcd9","#354b3b","#f3eee4"],
+["Moletom Salmo 23","Moletons",179.90,"SALMO\n23","#e4dfd4","#e9e4d9","#536b50"],
+["Moletom Caminhando em Fé","Moletons",199.90,"WALK\nBY FAITH","#d9ded7","#354b3b","#f4eee5"],
+["Moletom Luz do Mundo","Moletons",189.90,"LUZ DO\nMUNDO","#e2dcd2","#c4a879","#354b3b"],
+["Moletom Tudo é Possível","Moletons",199.90,"TUDO É\nPOSSÍVEL","#d5ddd7","#263b35","#f2eee5"],
+["Moletom Reino Eterno","Moletons",209.90,"REINO\nETERNO","#dfdfd4","#e8e4d9","#354b3b"],
+["Moletom Descanso","Moletons",179.90,"DESCANSA\nN'ELE","#e6ddd4","#b5a18a","#fffefa"]
+].map((p,i)=>({
+  id:i+1,
+  name:p[0],
+  type:p[1],
+  price:p[2],
+  print:p[3],
+  tone:p[4],
+  shirt:p[5],
+  ink:p[6]
+}));
+
+let cart = [];
+let currentFilter = "Todos";
+
+const money = n => n.toLocaleString("pt-BR",{
+  style:"currency",currency:"BRL"
+});
+
+function renderProducts(){
+  let query = document.getElementById("search").value.toLowerCase();
+
+  let list = products.filter(p =>
+    (currentFilter === "Todos" || p.type === currentFilter) &&
+    p.name.toLowerCase().includes(query)
+  );
+
+  const sort = document.getElementById("sort").value;
+
+  if(sort === "low") list.sort((a,b)=>a.price-b.price);
+  if(sort === "high") list.sort((a,b)=>b.price-a.price);
+
+  document.getElementById("products").innerHTML =
+  list.length ? list.map(p=>`
+    <article class="product">
+      <div class="product-visual ${p.type==="Moletons"?"hoodie":""}"
+        style="--tone:${p.tone};--shirt:${p.shirt};--print:${p.ink}">
+        <div class="shirt"></div>
+        <div class="print">${p.print}</div>
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="meta">
+          <span>${p.type}</span>
+          <strong>${money(p.price)}</strong>
+        </div>
+        <button class="add" onclick="addToCart(${p.id})">
+          Adicionar à sacola
+        </button>
+      </div>
+    </article>
+  `).join("") : "<p>Nenhum produto encontrado.</p>";
+}
+
+function addToCart(id){
+  let item = cart.find(x=>x.id===id);
+  if(item) item.qty++;
+  else cart.push({id,qty:1});
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent =
+    cart.reduce((s,x)=>s+x.qty,0);
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map(x=>{
+      let p=products.find(y=>y.id===x.id);
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${p.name}</strong><br>
+            <small>${money(p.price)}</small>
+            <div class="qty">
+              <button onclick="changeQty(${p.id},-1)">−</button>
+              ${x.qty}
+              <button onclick="changeQty(${p.id},1)">+</button>
+              <button onclick="removeItem(${p.id})">Remover</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("") : "<p>Sua sacola está vazia.</p>";
+
+  let total=cart.reduce((s,x)=>
+    s+products.find(p=>p.id===x.id).price*x.qty,0);
+
+  document.getElementById("total").textContent=money(total);
+}
+
+function changeQty(id,n){
+  let item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=n;
+  if(item.qty<=0) removeItem(id);
+  else updateCart();
+}
+
+function removeItem(id){
+  cart=cart.filter(x=>x.id!==id);
+  updateCart();
+}
+
+function drawer(open){
+  document.getElementById("drawer").classList.toggle("open",open);
+  document.getElementById("overlay").classList.toggle("open",open);
+}
+
+function checkout(){
+  if(!cart.length){
+    alert("Sua sacola está vazia!");
+    return;
+  }
+
+  let lines=cart.map(x=>{
+    let p=products.find(y=>y.id===x.id);
+    return `${x.qty}x ${p.name} - ${money(p.price*x.qty)}`;
+  }).join("\n");
+
+  let total=cart.reduce((s,x)=>
+    s+products.find(p=>p.id===x.id).price*x.qty,0);
+
+  let message=`Olá! Quero fazer um pedido na Eclesia Story:\n${lines}\nTotal: ${money(total)}`;
+
+  window.open(
+    "https://wa.me/?text="+encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    currentFilter=button.dataset.filter;
+    renderProducts();
+  });
+});
+
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("sort").addEventListener("change",renderProducts);
+
+document.getElementById("newsletterForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  alert("Obrigado por se cadastrar!");
+  document.getElementById("email").value="";
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
